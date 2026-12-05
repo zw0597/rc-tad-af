@@ -1,0 +1,11 @@
+{
+  "locked_at": "2026-11-29, before any Icentia11k decoding was run",
+  "cohort": "Icentia11k subset with cached ECGFounder embeddings: 267 patients (20 with AF, 247 without), 216,062 contiguous 30-s windows, 1,800 h; patient-grouped folds from the existing manifest",
+  "stream": "ECGFounder frozen embedding + class-balanced logistic probe, nested patient-disjoint cross-fitting (5 outer + 10 pair probes), identical settings to Table 2",
+  "smoother": "two-state HMM forward-backward with transitions cross-fitted on the probe's training patients (and the causal 2-min fixed-lag variant as secondary)",
+  "decoder_shape": "pre-specified: the shape selected on IRIDIA-AF as development cohort for the ECGFounder stream, i.e. (HMM, 0.2, 1, 1), the same shape transferred to LTAFDB; no shape search on Icentia11k",
+  "threshold": "CRC on the tuning patients of the other folds, alpha = 0.10, J with w = 0.5 inside the admissible set; abstention (always-on) reported as such",
+  "comparators": ["Fixed 0.5", "Fixed 0.5 + 60 s", "Window-F1 threshold", "HMM-Viterbi", "Empirical constraint", "CRC + 60 s", "published rules (Fitbit, Apple, ILR) raw and CRC-calibrated", "local window-level conformal"],
+  "endpoints": ["per-patient episode miss rate over AF patients", "FA/24 h over all patients", "FA/24 h and FA time in the 247 patients without AF", "patient-cluster bootstrap 95% CIs, 1,000 resamples, seed 20261128"],
+  "no_changes_after_results": true
+}

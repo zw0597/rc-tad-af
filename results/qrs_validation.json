@@ -1,0 +1,26 @@
+{
+  "iridia": {
+    "beats_reference": 31149278,
+    "beats_detected": 30720900,
+    "true_positive": 30457664,
+    "sensitivity": 0.9777967887409782,
+    "ppv": 0.9914313708257245,
+    "per_file_sensitivity_median": 0.9936810577836219,
+    "per_file_ppv_median": 0.9971277112505016,
+    "files": 289,
+    "windows": 802613,
+    "windows_nan": 5272
+  },
+  "ltafdb": {
+    "beats_reference": 8995973,
+    "beats_detected": 9671074,
+    "true_positive": 8884980,
+    "sensitivity": 0.9876619238408119,
+    "ppv": 0.9187169904810986,
+    "per_file_sensitivity_median": 0.9990162195193616,
+    "per_file_ppv_median": 0.9753930356562417,
+    "files": 84,
+    "windows": 232149,
+    "windows_nan": 2458
+  }
+}

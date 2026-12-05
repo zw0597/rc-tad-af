@@ -1,0 +1,41 @@
+dataset,stream,fold,rule,threshold,n_af_windows,status,n_cal
+ltafdb,ecgfounder,0,Window conformal,0.9955359697341919,97107.0,,
+ltafdb,ecgfounder,1,Window conformal,0.9974287152290344,92866.0,,
+ltafdb,ecgfounder,2,Window conformal,0.9960640072822571,96870.0,,
+ltafdb,ecgfounder,3,Window conformal,0.9960232973098755,97469.0,,
+ltafdb,ecgfounder,4,Window conformal,0.9944853186607361,98684.0,,
+ltafdb,ecgfounder,0,Fitbit IHRD (30 min) + CRC,0.0,,abstain,67.0
+ltafdb,ecgfounder,1,Fitbit IHRD (30 min) + CRC,0.0,,abstain,65.0
+ltafdb,ecgfounder,2,Fitbit IHRD (30 min) + CRC,0.0,,abstain,65.0
+ltafdb,ecgfounder,3,Fitbit IHRD (30 min) + CRC,0.0,,abstain,65.0
+ltafdb,ecgfounder,4,Fitbit IHRD (30 min) + CRC,0.0,,abstain,66.0
+ltafdb,ecgfounder,0,Apple 5-of-6 + CRC,0.0,,abstain,67.0
+ltafdb,ecgfounder,1,Apple 5-of-6 + CRC,0.0,,abstain,65.0
+ltafdb,ecgfounder,2,Apple 5-of-6 + CRC,0.0,,abstain,65.0
+ltafdb,ecgfounder,3,Apple 5-of-6 + CRC,0.0,,abstain,65.0
+ltafdb,ecgfounder,4,Apple 5-of-6 + CRC,0.0,,abstain,66.0
+ltafdb,ecgfounder,0,ILR 2-min rule + CRC,0.0,,abstain,67.0
+ltafdb,ecgfounder,1,ILR 2-min rule + CRC,0.0,,abstain,65.0
+ltafdb,ecgfounder,2,ILR 2-min rule + CRC,0.0,,abstain,65.0
+ltafdb,ecgfounder,3,ILR 2-min rule + CRC,0.0,,abstain,65.0
+ltafdb,ecgfounder,4,ILR 2-min rule + CRC,0.0,,abstain,66.0
+ltafdb,rr_hgb,0,Window conformal,0.9975018501281738,97107.0,,
+ltafdb,rr_hgb,1,Window conformal,0.9982178807258606,92866.0,,
+ltafdb,rr_hgb,2,Window conformal,0.9989950060844421,96870.0,,
+ltafdb,rr_hgb,3,Window conformal,0.9962338805198669,97469.0,,
+ltafdb,rr_hgb,4,Window conformal,0.9967721104621887,98684.0,,
+ltafdb,rr_hgb,0,Fitbit IHRD (30 min) + CRC,0.0,,abstain,67.0
+ltafdb,rr_hgb,1,Fitbit IHRD (30 min) + CRC,0.0,,abstain,65.0
+ltafdb,rr_hgb,2,Fitbit IHRD (30 min) + CRC,0.0,,abstain,65.0
+ltafdb,rr_hgb,3,Fitbit IHRD (30 min) + CRC,0.0,,abstain,65.0
+ltafdb,rr_hgb,4,Fitbit IHRD (30 min) + CRC,0.0,,abstain,66.0
+ltafdb,rr_hgb,0,Apple 5-of-6 + CRC,0.002,,certified,67.0
+ltafdb,rr_hgb,1,Apple 5-of-6 + CRC,0.0,,abstain,65.0
+ltafdb,rr_hgb,2,Apple 5-of-6 + CRC,0.0,,abstain,65.0
+ltafdb,rr_hgb,3,Apple 5-of-6 + CRC,0.002,,certified,65.0
+ltafdb,rr_hgb,4,Apple 5-of-6 + CRC,0.0,,abstain,66.0
+ltafdb,rr_hgb,0,ILR 2-min rule + CRC,0.0,,abstain,67.0
+ltafdb,rr_hgb,1,ILR 2-min rule + CRC,0.0,,abstain,65.0
+ltafdb,rr_hgb,2,ILR 2-min rule + CRC,0.0,,abstain,65.0
+ltafdb,rr_hgb,3,ILR 2-min rule + CRC,0.0,,abstain,65.0
+ltafdb,rr_hgb,4,ILR 2-min rule + CRC,0.0,,abstain,66.0

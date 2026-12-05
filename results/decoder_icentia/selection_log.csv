@@ -1,0 +1,61 @@
+stream,fold,rule,shape,lambda,status,tune_risk,n_cal,n_certified
+ecgfounder,0,Fixed 0.5,"(0.0, 0, 1)",0.5,fixed,,,
+ecgfounder,0,Fixed 0.5 + 60 s,"(0.0, 0, 2)",0.5,fixed,,,
+ecgfounder,0,Window-F1 threshold,"(0.0, 0, 1)",0.1,tuned,,,
+ecgfounder,0,Empirical constraint,"(0.1, 2, 2)",0.02,feasible,0.1,15.0,43.0
+ecgfounder,0,CRC + 60 s,"(0.0, 0, 2)",0.0,abstain,0.0,15.0,0.0
+ecgfounder,0,HMM-Viterbi,"stay1=1.0000,stay0=1.0000",,tuned,,,
+ecgfounder,0,RC-TAD,"('HMM', 0.2, 1, 1)",0.0,abstain,0.0,15.0,0.0
+ecgfounder,1,Fixed 0.5,"(0.0, 0, 1)",0.5,fixed,,,
+ecgfounder,1,Fixed 0.5 + 60 s,"(0.0, 0, 2)",0.5,fixed,,,
+ecgfounder,1,Window-F1 threshold,"(0.0, 0, 1)",0.925,tuned,,,
+ecgfounder,1,Empirical constraint,"(0.2, 2, 2)",0.002,feasible,0.07843137254901962,17.0,279.0
+ecgfounder,1,CRC + 60 s,"(0.0, 0, 2)",0.0,abstain,0.0,17.0,0.0
+ecgfounder,1,HMM-Viterbi,"stay1=0.9982,stay0=0.9999",,tuned,,,
+ecgfounder,1,RC-TAD,"('HMM', 0.2, 1, 1)",0.0,abstain,0.0,17.0,0.0
+ecgfounder,2,Fixed 0.5,"(0.0, 0, 1)",0.5,fixed,,,
+ecgfounder,2,Fixed 0.5 + 60 s,"(0.0, 0, 2)",0.5,fixed,,,
+ecgfounder,2,Window-F1 threshold,"(0.0, 0, 1)",0.25,tuned,,,
+ecgfounder,2,Empirical constraint,"(0.0, 2, 2)",0.005,feasible,0.08333333333333333,16.0,8.0
+ecgfounder,2,CRC + 60 s,"(0.0, 0, 2)",0.0,abstain,0.0,16.0,0.0
+ecgfounder,2,HMM-Viterbi,"stay1=0.9981,stay0=0.9999",,tuned,,,
+ecgfounder,2,RC-TAD,"('HMM', 0.2, 1, 1)",0.0,abstain,0.0,16.0,0.0
+ecgfounder,3,Fixed 0.5,"(0.0, 0, 1)",0.5,fixed,,,
+ecgfounder,3,Fixed 0.5 + 60 s,"(0.0, 0, 2)",0.5,fixed,,,
+ecgfounder,3,Window-F1 threshold,"(0.0, 0, 1)",0.125,tuned,,,
+ecgfounder,3,Empirical constraint,"(0.0, 0, 1)",0.0,abstain,0.0,16.0,0.0
+ecgfounder,3,CRC + 60 s,"(0.0, 0, 2)",0.0,abstain,0.0,16.0,0.0
+ecgfounder,3,HMM-Viterbi,"stay1=0.9981,stay0=0.9999",,tuned,,,
+ecgfounder,3,RC-TAD,"('HMM', 0.2, 1, 1)",0.0,abstain,0.0,16.0,0.0
+ecgfounder,4,Fixed 0.5,"(0.0, 0, 1)",0.5,fixed,,,
+ecgfounder,4,Fixed 0.5 + 60 s,"(0.0, 0, 2)",0.5,fixed,,,
+ecgfounder,4,Window-F1 threshold,"(0.0, 0, 1)",0.275,tuned,,,
+ecgfounder,4,Empirical constraint,"(0.0, 2, 2)",0.01,feasible,0.09375,16.0,154.0
+ecgfounder,4,CRC + 60 s,"(0.0, 0, 2)",0.0,abstain,0.0,16.0,0.0
+ecgfounder,4,HMM-Viterbi,"stay1=0.9981,stay0=0.9999",,tuned,,,
+ecgfounder,4,RC-TAD,"('HMM', 0.2, 1, 1)",0.0,abstain,0.0,16.0,0.0
+ecgfounder,0,"RC-TAD (causal, 2-min lag)",,0.0,abstain,,15.0,0.0
+ecgfounder,1,"RC-TAD (causal, 2-min lag)",,0.0,abstain,,17.0,0.0
+ecgfounder,2,"RC-TAD (causal, 2-min lag)",,0.0,abstain,,16.0,0.0
+ecgfounder,3,"RC-TAD (causal, 2-min lag)",,0.0,abstain,,16.0,0.0
+ecgfounder,4,"RC-TAD (causal, 2-min lag)",,0.0,abstain,,16.0,0.0
+ecgfounder,0,Fitbit IHRD (30 min) + CRC,,0.0,abstain,,15.0,0.0
+ecgfounder,1,Fitbit IHRD (30 min) + CRC,,0.0,abstain,,17.0,0.0
+ecgfounder,2,Fitbit IHRD (30 min) + CRC,,0.0,abstain,,16.0,0.0
+ecgfounder,3,Fitbit IHRD (30 min) + CRC,,0.0,abstain,,16.0,0.0
+ecgfounder,4,Fitbit IHRD (30 min) + CRC,,0.0,abstain,,16.0,0.0
+ecgfounder,0,Apple 5-of-6 + CRC,,0.0,abstain,,15.0,0.0
+ecgfounder,1,Apple 5-of-6 + CRC,,0.0,abstain,,17.0,0.0
+ecgfounder,2,Apple 5-of-6 + CRC,,0.0,abstain,,16.0,0.0
+ecgfounder,3,Apple 5-of-6 + CRC,,0.0,abstain,,16.0,0.0
+ecgfounder,4,Apple 5-of-6 + CRC,,0.0,abstain,,16.0,0.0
+ecgfounder,0,ILR 2-min rule + CRC,,0.0,abstain,,15.0,0.0
+ecgfounder,1,ILR 2-min rule + CRC,,0.0,abstain,,17.0,0.0
+ecgfounder,2,ILR 2-min rule + CRC,,0.0,abstain,,16.0,0.0
+ecgfounder,3,ILR 2-min rule + CRC,,0.0,abstain,,16.0,0.0
+ecgfounder,4,ILR 2-min rule + CRC,,0.0,abstain,,16.0,0.0
+ecgfounder,0,Window conformal (local),,4.63356309410301e-06,,,,
+ecgfounder,1,Window conformal (local),,7.482795626856387e-05,,,,
+ecgfounder,2,Window conformal (local),,1.222519586008275e-06,,,,
+ecgfounder,3,Window conformal (local),,2.887198702339333e-09,,,,
+ecgfounder,4,Window conformal (local),,0.0004988210857845843,,,,

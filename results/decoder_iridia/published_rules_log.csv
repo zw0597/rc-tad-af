@@ -1,0 +1,41 @@
+dataset,stream,fold,rule,threshold,n_af_windows,status,n_cal
+iridia,ecgfounder,0,Window conformal,0.9800399541854858,154240.0,,
+iridia,ecgfounder,1,Window conformal,0.9928624033927917,154446.0,,
+iridia,ecgfounder,2,Window conformal,0.9831546545028687,155133.0,,
+iridia,ecgfounder,3,Window conformal,0.9924477338790894,155006.0,,
+iridia,ecgfounder,4,Window conformal,0.9937620759010315,154655.0,,
+iridia,ecgfounder,0,Fitbit IHRD (30 min) + CRC,0.01,,certified,126.0
+iridia,ecgfounder,1,Fitbit IHRD (30 min) + CRC,0.005,,certified,121.0
+iridia,ecgfounder,2,Fitbit IHRD (30 min) + CRC,0.01,,certified,118.0
+iridia,ecgfounder,3,Fitbit IHRD (30 min) + CRC,0.01,,certified,123.0
+iridia,ecgfounder,4,Fitbit IHRD (30 min) + CRC,0.01,,certified,120.0
+iridia,ecgfounder,0,Apple 5-of-6 + CRC,0.45,,certified,126.0
+iridia,ecgfounder,1,Apple 5-of-6 + CRC,0.775,,certified,121.0
+iridia,ecgfounder,2,Apple 5-of-6 + CRC,0.325,,certified,118.0
+iridia,ecgfounder,3,Apple 5-of-6 + CRC,0.475,,certified,123.0
+iridia,ecgfounder,4,Apple 5-of-6 + CRC,0.325,,certified,120.0
+iridia,ecgfounder,0,ILR 2-min rule + CRC,0.275,,certified,126.0
+iridia,ecgfounder,1,ILR 2-min rule + CRC,0.425,,certified,121.0
+iridia,ecgfounder,2,ILR 2-min rule + CRC,0.175,,certified,118.0
+iridia,ecgfounder,3,ILR 2-min rule + CRC,0.375,,certified,123.0
+iridia,ecgfounder,4,ILR 2-min rule + CRC,0.325,,certified,120.0
+iridia,rr_hgb,0,Window conformal,0.8845611810684204,154240.0,,
+iridia,rr_hgb,1,Window conformal,0.9294600486755371,154446.0,,
+iridia,rr_hgb,2,Window conformal,0.8941358923912048,155133.0,,
+iridia,rr_hgb,3,Window conformal,0.9014755487442017,155006.0,,
+iridia,rr_hgb,4,Window conformal,0.9369574785232544,154655.0,,
+iridia,rr_hgb,0,Fitbit IHRD (30 min) + CRC,0.02,,certified,126.0
+iridia,rr_hgb,1,Fitbit IHRD (30 min) + CRC,0.02,,certified,121.0
+iridia,rr_hgb,2,Fitbit IHRD (30 min) + CRC,0.01,,certified,118.0
+iridia,rr_hgb,3,Fitbit IHRD (30 min) + CRC,0.05,,certified,123.0
+iridia,rr_hgb,4,Fitbit IHRD (30 min) + CRC,0.02,,certified,120.0
+iridia,rr_hgb,0,Apple 5-of-6 + CRC,0.5,,certified,126.0
+iridia,rr_hgb,1,Apple 5-of-6 + CRC,0.6,,certified,121.0
+iridia,rr_hgb,2,Apple 5-of-6 + CRC,0.475,,certified,118.0
+iridia,rr_hgb,3,Apple 5-of-6 + CRC,0.575,,certified,123.0
+iridia,rr_hgb,4,Apple 5-of-6 + CRC,0.35,,certified,120.0
+iridia,rr_hgb,0,ILR 2-min rule + CRC,0.35,,certified,126.0
+iridia,rr_hgb,1,ILR 2-min rule + CRC,0.45,,certified,121.0
+iridia,rr_hgb,2,ILR 2-min rule + CRC,0.225,,certified,118.0
+iridia,rr_hgb,3,ILR 2-min rule + CRC,0.425,,certified,123.0
+iridia,rr_hgb,4,ILR 2-min rule + CRC,0.175,,certified,120.0

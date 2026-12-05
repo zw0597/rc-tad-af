@@ -1,0 +1,12 @@
+{
+  "embed_cpu_1thr_ms_per_window": 912.4326775703082,
+  "embed_cpu_8thr_ms_per_window": 973.8020755234373,
+  "embed_mps_ms_per_window": 3.8647742500046434,
+  "hmm_smoothing_ms_per_record": 19.628779149934417,
+  "decode_ms_per_record": 0.018584375002319575,
+  "windows_per_record": 2879,
+  "record_hours": 23.991666666666667,
+  "calibration_s_one_shape": 0.8754104159997951,
+  "calibration_patients": 123,
+  "calibration_windows": 641760
+}

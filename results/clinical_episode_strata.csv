@@ -1,0 +1,61 @@
+dataset,stream,rule,stratum,episodes,detected
+iridia,ecgfounder,Fixed 0.5,30s-6min,77,71
+iridia,ecgfounder,Fixed 0.5,6min-1h,95,83
+iridia,ecgfounder,Fixed 0.5,>=1h,229,225
+iridia,ecgfounder,Fixed 0.5 + 60 s,30s-6min,77,68
+iridia,ecgfounder,Fixed 0.5 + 60 s,6min-1h,95,82
+iridia,ecgfounder,Fixed 0.5 + 60 s,>=1h,229,224
+iridia,ecgfounder,HMM-Viterbi,30s-6min,77,61
+iridia,ecgfounder,HMM-Viterbi,6min-1h,95,83
+iridia,ecgfounder,HMM-Viterbi,>=1h,229,225
+iridia,ecgfounder,CRC + 60 s,30s-6min,77,57
+iridia,ecgfounder,CRC + 60 s,6min-1h,95,74
+iridia,ecgfounder,CRC + 60 s,>=1h,229,219
+iridia,ecgfounder,RC-TAD,30s-6min,77,42
+iridia,ecgfounder,RC-TAD,6min-1h,95,82
+iridia,ecgfounder,RC-TAD,>=1h,229,225
+iridia,rr_hgb,Fixed 0.5,30s-6min,77,71
+iridia,rr_hgb,Fixed 0.5,6min-1h,95,84
+iridia,rr_hgb,Fixed 0.5,>=1h,229,223
+iridia,rr_hgb,Fixed 0.5 + 60 s,30s-6min,77,71
+iridia,rr_hgb,Fixed 0.5 + 60 s,6min-1h,95,82
+iridia,rr_hgb,Fixed 0.5 + 60 s,>=1h,229,222
+iridia,rr_hgb,HMM-Viterbi,30s-6min,77,47
+iridia,rr_hgb,HMM-Viterbi,6min-1h,95,84
+iridia,rr_hgb,HMM-Viterbi,>=1h,229,223
+iridia,rr_hgb,CRC + 60 s,30s-6min,77,63
+iridia,rr_hgb,CRC + 60 s,6min-1h,95,73
+iridia,rr_hgb,CRC + 60 s,>=1h,229,215
+iridia,rr_hgb,RC-TAD,30s-6min,77,61
+iridia,rr_hgb,RC-TAD,6min-1h,95,73
+iridia,rr_hgb,RC-TAD,>=1h,229,214
+ltafdb,ecgfounder,Fixed 0.5,30s-6min,2140,2007
+ltafdb,ecgfounder,Fixed 0.5,6min-1h,381,370
+ltafdb,ecgfounder,Fixed 0.5,>=1h,133,132
+ltafdb,ecgfounder,Fixed 0.5 + 60 s,30s-6min,2140,1894
+ltafdb,ecgfounder,Fixed 0.5 + 60 s,6min-1h,381,366
+ltafdb,ecgfounder,Fixed 0.5 + 60 s,>=1h,133,130
+ltafdb,ecgfounder,HMM-Viterbi,30s-6min,2140,1974
+ltafdb,ecgfounder,HMM-Viterbi,6min-1h,381,370
+ltafdb,ecgfounder,HMM-Viterbi,>=1h,133,132
+ltafdb,ecgfounder,CRC + 60 s,30s-6min,2140,1962
+ltafdb,ecgfounder,CRC + 60 s,6min-1h,381,373
+ltafdb,ecgfounder,CRC + 60 s,>=1h,133,132
+ltafdb,ecgfounder,RC-TAD,30s-6min,2140,2028
+ltafdb,ecgfounder,RC-TAD,6min-1h,381,373
+ltafdb,ecgfounder,RC-TAD,>=1h,133,132
+ltafdb,rr_hgb,Fixed 0.5,30s-6min,2140,2094
+ltafdb,rr_hgb,Fixed 0.5,6min-1h,381,363
+ltafdb,rr_hgb,Fixed 0.5,>=1h,133,130
+ltafdb,rr_hgb,Fixed 0.5 + 60 s,30s-6min,2140,2028
+ltafdb,rr_hgb,Fixed 0.5 + 60 s,6min-1h,381,357
+ltafdb,rr_hgb,Fixed 0.5 + 60 s,>=1h,133,130
+ltafdb,rr_hgb,HMM-Viterbi,30s-6min,2140,2075
+ltafdb,rr_hgb,HMM-Viterbi,6min-1h,381,363
+ltafdb,rr_hgb,HMM-Viterbi,>=1h,133,130
+ltafdb,rr_hgb,CRC + 60 s,30s-6min,2140,1947
+ltafdb,rr_hgb,CRC + 60 s,6min-1h,381,346
+ltafdb,rr_hgb,CRC + 60 s,>=1h,133,126
+ltafdb,rr_hgb,RC-TAD,30s-6min,2140,2034
+ltafdb,rr_hgb,RC-TAD,6min-1h,381,362
+ltafdb,rr_hgb,RC-TAD,>=1h,133,130

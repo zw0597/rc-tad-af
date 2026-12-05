@@ -1,0 +1,48 @@
+{
+  "dataset": "ltafdb",
+  "windows": 232149,
+  "patients": 84,
+  "reference_episodes": 2654,
+  "alpha": 0.1,
+  "delta": 0.1,
+  "shapes": 27,
+  "lambdas": 51,
+  "dev_cohort": "iridia",
+  "streams": {
+    "rr_auto": {
+      "dev_shape": [
+        "HMM",
+        0.2,
+        0,
+        1
+      ],
+      "dev_shape_mean": [
+        "HMM",
+        0.2,
+        0,
+        1
+      ],
+      "dev_shape_raw": [
+        0.2,
+        2,
+        2
+      ],
+      "window": {
+        "auroc": 0.9817577171800024,
+        "auprc": 0.9840300016685161,
+        "brier": 0.047872079295300955,
+        "sen@0.5": 0.9382520766217526,
+        "spe@0.5": 0.9282053710983754,
+        "f1@0.5": 0.9377744484130105,
+        "windows": 226314,
+        "af_windows": 120749,
+        "auroc_lo": 0.9691699066158895,
+        "auroc_hi": 0.9906556237989598,
+        "auprc_lo": 0.9719582275410932,
+        "auprc_hi": 0.9915544664770628,
+        "brier_lo": 0.03472394527116546,
+        "brier_hi": 0.06262718748969473
+      }
+    }
+  }
+}

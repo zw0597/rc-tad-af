@@ -1,0 +1,11 @@
+dataset,stream,split,threshold,cal_patients,test_patients,miss,fa24,status
+iridia,ecgfounder,early->late,0.8,91,61,0.07981144538521587,0.4501160271993905,certified
+iridia,ecgfounder,late->early,0.98,61,91,0.07377463806035235,0.2400200039409409,certified
+iridia,rr_hgb,early->late,0.7,91,61,0.04930643127364439,7.930146511124292,certified
+iridia,rr_hgb,late->early,0.85,61,91,0.11262864120006978,2.3416671435757923,certified
+ltafdb,ecgfounder,early->late,0.002,49,33,0.04225331847085095,1.4096093231103035,certified
+ltafdb,ecgfounder,late->early,0.675,33,49,0.12192857621091133,1.017248779804395,certified
+ltafdb,rr_hgb,early->late,0.775,49,33,0.07359456142783916,0.6477759165562653,certified
+ltafdb,rr_hgb,late->early,0.7,33,49,0.06476165752190845,0.9299336857927194,certified
+icentia,ecgfounder,early->late,0.0,12,8,,,abstain
+icentia,ecgfounder,late->early,0.0,8,12,,,abstain
