@@ -13,6 +13,7 @@ per-patient episode miss rate of new patients is bounded by a pre-specified leve
 | Path | Content |
 |---|---|
 | `code/alertlib.py` | decoder family, episode/alert matching, CRC / LTT selection, abstention |
+| `code/embeddings/` | frozen ECGFounder embedding extraction (central 10 s, 500 Hz) for IRIDIA-AF, LTAFDB and Icentia11k |
 | `code/make_streams.py` | frozen ECGFounder and RR/HRV probability streams under nested patient-disjoint cross-fitting |
 | `code/smooth_streams.py` | cross-fitted two-state HMM smoothing (forward-backward, forward filter, fixed lag) |
 | `code/run_decoders.py` | nested evaluation of RC-TAD and all comparators |
@@ -37,7 +38,8 @@ python -m venv .venv && . .venv/bin/activate
 pip install -r requirements.txt
 export AF66_DATA_ROOT=/path/to/raw_data   # contains data/raw/iridia-af, ltafdb, icentia11k
 export AF66_WORK=$PWD
-python code/make_streams.py               # probability streams (needs ECGFounder checkpoint)
+python code/embeddings/run_iridia_allwindow_foundation_probe.py --help   # embeddings (ECGFounder checkpoint)
+python code/make_streams.py               # probability streams from the embeddings
 python code/smooth_streams.py
 python code/run_decoders.py iridia && python code/run_decoders.py ltafdb
 python code/validity.py; python code/compare_published.py
