@@ -113,21 +113,19 @@ Definition & Source & Published rule & Implementation & Shortest \\
 
 def table_prior():
     rows = [
-        ("Hu et al.\\cite{hu2023}", "single-lead ECG; residual network + Transformer", "CPSC-2021 $\\to$ LTAFDB", "3-beat samples; episodes", "LTAFDB Se 0.704, Sp 0.848; episode Se 0.691"),
+        ("Biton et al.\\cite{biton2023}", "RR intervals; recurrent network (ArNet2)", "UVAF (USA) $\\to$ CPSC-2021, Saitama and Rambam Holter sets", "60-beat windows; AF burden; patients (burden $\\ge$4\\%)", "window F1 0.95 (CPSC-2021), 0.92 (Saitama); 10\\% of patients with AF missed (Rambam)"),
+        ("Ben-Moshe et al.\\cite{benmoshe2024}", "raw single-lead ECG; deep network (RawECGNet)", "UVAF (USA) $\\to$ Saitama and Rambam Holter sets", "30-s windows", "window F1 0.93 (Saitama), 0.91--0.94 (Rambam)"),
         ("Rahman et al.\\cite{rahman2025}", "2-lead ECG; residual-attention CNN", "private Holter $\\to$ IRIDIA-AF", "10-s windows", "Se 0.942, Sp 0.932, AUC 0.965"),
-        ("Krasteva et al.\\cite{krasteva2025}", "ECG images; DenseNet-201 transfer", "IRIDIA-AF, record-wise split", "30-s windows (balanced)", "TPR 0.958, TNR 0.995, AUROC 0.989"),
-        ("Wang et al.\\cite{wang2025afdetr}", "single-lead ECG; CNN--Transformer detector", "CPSC-2021 $\\to$ LTAFDB", "beats; 30-s segments", "beat F1 0.962; segment accuracy 0.976"),
         ("Rahman et al.\\cite{rahman2026}", "2-lead ECG; CNN with uncertainty estimation", "LTAFDB, IRIDIA-AF; patient-wise 8:1:1", "10-s windows", "LTAFDB Se 0.996, Sp 0.994; IRIDIA-AF Se 0.937, Sp 0.942"),
         ("Karimizadeh et al.\\cite{karimizadeh2026}", "RR features; random forest", "LTAFDB, subject-wise 46/12/26", "60-beat segments; AF burden", "Se 0.958, Sp 0.968"),
-        ("Li et al.\\cite{li2026}", "single-lead ECG + spectrogram; gated CNN", "AFDB or CPSC-2021 $\\to$ LTAFDB", "10-s segments", "recall 0.935--0.968, Sp 0.947--0.950"),
         ("This study", "three classifiers + calibrated decoder", "six cohorts; nested patient-grouped; transfer between cohorts", "patients' episodes; alerts per 24 h", "per-patient miss rate, false alerts per 24 h, guarantee or abstention"),
     ]
-    body = "\n".join(f"{a} & {b} & {c} & {d} & {e} \\\\" + ("\n\\midrule" if a.startswith("Li et") else "") for a, b, c, d, e in rows)
+    body = "\n".join(f"{a} & {b} & {c} & {d} & {e} \\\\" + ("\n\\midrule" if a.startswith("Karimizadeh") else "") for a, b, c, d, e in rows)
     return r"""\begin{table}[!t]
-\caption{\textbf{Recent AF detection studies evaluated on the cohorts used here.} Results are those reported by the original studies under their own protocols; they are not comparable with one another and are listed to show the evaluation unit and what is reported. None reported false alerts per unit time or a per-patient miss rate. Se, sensitivity; Sp, specificity; TPR/TNR, true positive/negative rate.}\label{tab7}
+\caption{\textbf{Recent AF detection studies evaluated on the cohorts used here.} Results are those reported by the original studies under their own protocols; they are not comparable with one another and are listed to show the evaluation unit and what is reported. None reported false alerts per unit time; one reported the share of patients whose AF was missed altogether, none the share of each patient's episodes. UVAF, University of Virginia AF data set; Saitama and Rambam, Holter sets of Saitama Medical University (Japan) and Rambam Health Care Campus (Israel). Se, sensitivity; Sp, specificity; TPR/TNR, true positive/negative rate.}\label{tab7}
 \scriptsize
 \setlength{\tabcolsep}{3pt}
-\begin{tabular}{@{}p{1.8cm}p{2.4cm}p{2.4cm}p{1.9cm}p{2.6cm}@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.9cm}>{\raggedright\arraybackslash}p{2.25cm}>{\raggedright\arraybackslash}p{2.4cm}>{\raggedright\arraybackslash}p{2.0cm}>{\raggedright\arraybackslash}p{2.45cm}@{}}
 \toprule
 Study & Input; model & Data and split & Unit of evaluation & Reported result \\
 \midrule
