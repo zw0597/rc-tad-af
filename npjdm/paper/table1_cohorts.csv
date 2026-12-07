@@ -1,0 +1,7 @@
+cohort,country,patients,af_patients,hours,hours_per_patient,af_time_share,licence
+IRIDIA-AF,Belgium,152,152,6688,44.0,0.241,research access
+LTAFDB,USA,84,83,1935,23.0,0.533,ODC-By 1.0
+SHDB-AF,Japan,93,71,2331,25.1,0.196,ODC-By 1.0
+CPSC-2021,China,105,53,474,4.5,0.342,CC BY 4.0
+AFDB,USA,23,23,234,10.2,0.399,ODC-By 1.0
+Icentia11k,Canada,11000,737,627578,57.9,0.045,CC BY-NC-SA 4.0

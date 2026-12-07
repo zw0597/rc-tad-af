@@ -1,0 +1,67 @@
+target,dev,set,stream,rule,smallest_alpha,miss_at,fa24_at
+afdb,shdb,3clf,rr_hgb,Empirical constraint,0.3,0.28082012505452963,3.1636015732964817
+afdb,shdb,3clf,rr_hgb,RC-TAD,0.3,0.25032960108574476,2.7553949186775806
+afdb,shdb,3clf,rr_hgb,RC-TAD-HP,,,
+afdb,shdb,3clf,cnn,Empirical constraint,0.05,0.02536231884057971,13.841515375266834
+afdb,shdb,3clf,cnn,RC-TAD,0.1,0.02536231884057971,13.841515375266834
+afdb,shdb,3clf,cnn,RC-TAD-HP,,,
+afdb,shdb,3clf,ecgfounder,Empirical constraint,0.1,0.0906112161310649,13.707193320672642
+afdb,shdb,3clf,ecgfounder,RC-TAD,0.25,0.18029906451456543,5.623598297989709
+afdb,shdb,3clf,ecgfounder,RC-TAD-HP,,,
+afdb,iridia,2clf,rr_hgb,Empirical constraint,0.3,0.28082012505452963,3.1636015732964817
+afdb,iridia,2clf,rr_hgb,RC-TAD,0.2,0.1351170568561873,7.44977144679494
+afdb,iridia,2clf,rr_hgb,RC-TAD-HP,0.3,0.10133779264214048,10.511321356436698
+afdb,iridia,2clf,ecgfounder,Empirical constraint,0.1,0.0906112161310649,13.707193320672642
+afdb,iridia,2clf,ecgfounder,RC-TAD,0.25,0.18498133876205713,5.929753288953885
+afdb,iridia,2clf,ecgfounder,RC-TAD-HP,,,
+afdb,ltafdb,2clf,rr_hgb,Empirical constraint,0.3,0.28082012505452963,3.1636015732964817
+afdb,ltafdb,2clf,rr_hgb,RC-TAD,0.15,0.08164968764879807,23.07443278294772
+afdb,ltafdb,2clf,rr_hgb,RC-TAD-HP,,,
+cpsc,shdb,3clf,rr_hgb,Empirical constraint,0.05,0.04479951576444603,35.11036300736997
+cpsc,shdb,3clf,rr_hgb,RC-TAD,0.3,0.27547029339994883,3.6505231550381816
+cpsc,shdb,3clf,rr_hgb,RC-TAD-HP,,,
+cpsc,shdb,3clf,cnn,Empirical constraint,0.05,0.036037735849056604,76.52397402975087
+cpsc,shdb,3clf,cnn,RC-TAD,,,
+cpsc,shdb,3clf,cnn,RC-TAD-HP,,,
+cpsc,shdb,3clf,ecgfounder,Empirical constraint,0.075,0.06990759290287592,35.2361873205102
+cpsc,shdb,3clf,ecgfounder,RC-TAD,0.25,0.22304968011489748,5.781231441974593
+cpsc,shdb,3clf,ecgfounder,RC-TAD-HP,0.3,0.1567398246130814,8.770298215921802
+cpsc,iridia,2clf,rr_hgb,Empirical constraint,0.05,0.04479951576444603,35.11036300736997
+cpsc,iridia,2clf,rr_hgb,RC-TAD,0.2,0.195721126797829,20.487644868298222
+cpsc,iridia,2clf,rr_hgb,RC-TAD-HP,0.3,0.15830080553316814,27.41752197774885
+cpsc,iridia,2clf,ecgfounder,Empirical constraint,0.075,0.06990759290287592,35.2361873205102
+cpsc,iridia,2clf,ecgfounder,RC-TAD,0.2,0.16518733883889747,7.9491068460865595
+cpsc,iridia,2clf,ecgfounder,RC-TAD-HP,0.3,0.1567398246130814,9.215907484347982
+cpsc,ltafdb,2clf,rr_hgb,Empirical constraint,0.05,0.04479951576444603,35.11036300736997
+cpsc,ltafdb,2clf,rr_hgb,RC-TAD,0.2,0.18857501431947699,34.571200693914136
+cpsc,ltafdb,2clf,rr_hgb,RC-TAD-HP,0.3,0.15979966097480452,39.41375959485049
+iridia,ltafdb,2clf,rr_hgb,Empirical constraint,0.05,0.04713345864661654,1.4501846880960154
+iridia,ltafdb,2clf,rr_hgb,RC-TAD,0.075,0.07179366685945633,1.0023569255583444
+iridia,ltafdb,2clf,rr_hgb,RC-TAD-HP,0.1,0.037013206092153465,12.851801846215565
+iridia,ltafdb,2clf,ecgfounder,Empirical constraint,0.05,0.04995501574448943,0.6517764172080921
+iridia,ltafdb,2clf,ecgfounder,RC-TAD,0.05,0.02586032388663968,10.9893551638292
+iridia,ltafdb,2clf,ecgfounder,RC-TAD-HP,0.125,0.06690885868517447,0.3798018747605551
+ltafdb,iridia,2clf,rr_hgb,Empirical constraint,0.075,0.0739234802845088,1.1039456779967642
+ltafdb,iridia,2clf,rr_hgb,RC-TAD,0.075,0.05492840033440792,1.0113520075006168
+ltafdb,iridia,2clf,rr_hgb,RC-TAD-HP,0.125,0.04211596170445376,1.2863550428717079
+ltafdb,iridia,2clf,ecgfounder,Empirical constraint,0.125,0.11314787722453873,0.8655366505392802
+ltafdb,iridia,2clf,ecgfounder,RC-TAD,0.1,0.06186037687018487,1.3927763384698166
+ltafdb,iridia,2clf,ecgfounder,RC-TAD-HP,0.2,0.09209240830713863,1.1492503692064506
+shdb,cpsc,3clf,rr_hgb,Empirical constraint,0.05,0.0015649452269170577,16.05690226959231
+shdb,cpsc,3clf,rr_hgb,RC-TAD,0.05,0.0,25.28965843812
+shdb,cpsc,3clf,rr_hgb,RC-TAD-HP,0.1,0.0,16.94312960229507
+shdb,cpsc,3clf,cnn,Empirical constraint,0.25,0.21471766120896196,3.3122298537225108
+shdb,cpsc,3clf,cnn,RC-TAD,0.1,0.049675504004418676,15.306517210354174
+shdb,cpsc,3clf,cnn,RC-TAD-HP,0.075,0.02821504188529872,41.11097315035273
+shdb,cpsc,3clf,ecgfounder,Empirical constraint,0.125,0.12458412778421066,2.7752945844950596
+shdb,cpsc,3clf,ecgfounder,RC-TAD,0.05,0.04312804934180245,61.893681336311325
+shdb,cpsc,3clf,ecgfounder,RC-TAD-HP,0.3,0.15932741320479515,1.947055814367884
+shdb,iridia,2clf,rr_hgb,Empirical constraint,0.05,0.0015649452269170577,16.05690226959231
+shdb,iridia,2clf,rr_hgb,RC-TAD,0.2,0.1530130405358243,4.928829481263093
+shdb,iridia,2clf,rr_hgb,RC-TAD-HP,0.2,0.07899018384726753,14.529957213575122
+shdb,iridia,2clf,ecgfounder,Empirical constraint,0.125,0.12458412778421066,2.7752945844950596
+shdb,iridia,2clf,ecgfounder,RC-TAD,0.2,0.16324231676758602,1.9254206023059208
+shdb,iridia,2clf,ecgfounder,RC-TAD-HP,0.3,0.14390914602596458,2.011442107682265
+shdb,ltafdb,2clf,rr_hgb,Empirical constraint,0.05,0.0015649452269170577,16.05690226959231
+shdb,ltafdb,2clf,rr_hgb,RC-TAD,0.1,0.0015649452269170577,35.94854729993241
+shdb,ltafdb,2clf,rr_hgb,RC-TAD-HP,0.1,0.0015649452269170577,35.94854729993241

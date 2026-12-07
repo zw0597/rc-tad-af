@@ -1,0 +1,37 @@
+cohort,shape_source,classifier,rule,folds,miss,fa24
+SHDB-AF,CPSC-2021,ECGFounder,Transferred shape,5/5,0.065 (0.025–0.113),11.3 (6.8–17.2)
+SHDB-AF,CPSC-2021,ECGFounder,Local shape,1/5,0.073 (0.000–0.197),9.6 (4.3–16.1)
+SHDB-AF,CPSC-2021,ECGFounder,Threshold only (60 s),4/5,0.096 (0.046–0.157),44.1 (29.3–60.0)
+SHDB-AF,CPSC-2021,ECGFounder,HMM-Viterbi (uncalibrated),5/5,0.164 (0.103–0.228),2.0 (0.8–3.7)
+SHDB-AF,CPSC-2021,RR/HRV-HGB,Transferred shape,5/5,0.000 (0.000–0.000),16.9 (14.3–19.9)
+SHDB-AF,CPSC-2021,RR/HRV-HGB,Local shape,4/5,0.037 (0.004–0.088),13.1 (10.3–16.4)
+SHDB-AF,CPSC-2021,RR/HRV-HGB,Threshold only (60 s),5/5,0.073 (0.033–0.120),35.3 (25.2–47.6)
+SHDB-AF,CPSC-2021,RR/HRV-HGB,HMM-Viterbi (uncalibrated),5/5,0.249 (0.174–0.332),1.0 (0.6–1.5)
+SHDB-AF,CPSC-2021,1-D CNN,Transferred shape,5/5,0.050 (0.008–0.103),15.3 (11.4–20.3)
+SHDB-AF,CPSC-2021,1-D CNN,Local shape,1/5,0.116 (0.005–0.261),9.6 (5.5–14.8)
+SHDB-AF,CPSC-2021,1-D CNN,Threshold only (60 s),5/5,0.084 (0.042–0.132),38.2 (28.5–50.5)
+SHDB-AF,CPSC-2021,1-D CNN,HMM-Viterbi (uncalibrated),5/5,0.202 (0.132–0.277),3.5 (2.2–5.2)
+CPSC-2021,SHDB-AF,ECGFounder,Transferred shape,4/5,0.116 (0.052–0.189),29.3 (20.1–40.2)
+CPSC-2021,SHDB-AF,ECGFounder,Local shape,1/5,0.133 (0.000–0.267),25.0 (8.2–46.5)
+CPSC-2021,SHDB-AF,ECGFounder,Threshold only (60 s),0/5,abstained,--
+CPSC-2021,SHDB-AF,ECGFounder,HMM-Viterbi (uncalibrated),5/5,0.145 (0.078–0.228),11.1 (6.7–16.1)
+CPSC-2021,SHDB-AF,RR/HRV-HGB,Transferred shape,0/5,abstained,--
+CPSC-2021,SHDB-AF,RR/HRV-HGB,Local shape,2/5,0.001 (0.000–0.004),36.3 (19.9–57.3)
+CPSC-2021,SHDB-AF,RR/HRV-HGB,Threshold only (60 s),0/5,abstained,--
+CPSC-2021,SHDB-AF,RR/HRV-HGB,HMM-Viterbi (uncalibrated),5/5,0.213 (0.126–0.316),5.7 (2.7–9.2)
+CPSC-2021,SHDB-AF,1-D CNN,Transferred shape,0/5,abstained,--
+CPSC-2021,SHDB-AF,1-D CNN,Local shape,2/5,0.000 (0.000–0.000),76.9 (52.1–103.4)
+CPSC-2021,SHDB-AF,1-D CNN,Threshold only (60 s),0/5,abstained,--
+CPSC-2021,SHDB-AF,1-D CNN,HMM-Viterbi (uncalibrated),5/5,0.246 (0.162–0.345),7.8 (4.0–12.5)
+AFDB,SHDB-AF,ECGFounder,Transferred shape,4/5,0.081 (0.009–0.196),21.3 (12.2–31.8)
+AFDB,SHDB-AF,ECGFounder,Local shape,0/5,abstained,--
+AFDB,SHDB-AF,ECGFounder,Threshold only (60 s),0/5,abstained,--
+AFDB,SHDB-AF,ECGFounder,HMM-Viterbi (uncalibrated),5/5,0.094 (0.020–0.198),9.5 (5.4–13.9)
+AFDB,SHDB-AF,RR/HRV-HGB,Transferred shape,4/5,0.091 (0.014–0.193),16.4 (7.3–27.1)
+AFDB,SHDB-AF,RR/HRV-HGB,Local shape,2/5,0.000 (0.000–0.000),21.7 (5.3–44.0)
+AFDB,SHDB-AF,RR/HRV-HGB,Threshold only (60 s),4/5,0.089 (0.021–0.179),41.8 (20.0–66.1)
+AFDB,SHDB-AF,RR/HRV-HGB,HMM-Viterbi (uncalibrated),5/5,0.258 (0.140–0.381),3.6 (1.1–6.7)
+AFDB,SHDB-AF,1-D CNN,Transferred shape,5/5,0.025 (0.000–0.062),13.8 (7.6–22.3)
+AFDB,SHDB-AF,1-D CNN,Local shape,2/5,0.031 (0.000–0.094),28.2 (6.7–52.8)
+AFDB,SHDB-AF,1-D CNN,Threshold only (60 s),5/5,0.041 (0.008–0.087),47.1 (25.8–73.4)
+AFDB,SHDB-AF,1-D CNN,HMM-Viterbi (uncalibrated),5/5,0.189 (0.096–0.294),6.3 (2.7–10.7)

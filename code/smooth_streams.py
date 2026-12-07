@@ -14,7 +14,6 @@ Output per dataset D: runs/streams_D_hmm.parquet with, for every stream S,
   S__devout         identical to S__out (used when D serves as development cohort)
 """
 from __future__ import annotations
-import os
 
 import json
 from pathlib import Path
@@ -22,7 +21,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-ROOT = Path(os.environ.get("AF66_WORK", ".")) / "runs"
+ROOT = Path.home() / "af66_work/runs"
 OTHER = {"iridia": "ltafdb", "ltafdb": "iridia"}
 STREAMS = ["ecgfounder", "rr_hgb"]
 
@@ -161,7 +160,8 @@ def main() -> None:
             print(ds, s, "done", flush=True)
         log[ds] = {str(k): v for k, v in trans.items()}
         out.to_parquet(ROOT / f"streams_{ds}{tag}_hmm{msuf}.parquet", index=False)
-    (ROOT / f"hmm_transitions{tag}{msuf}.json").write_text(json.dumps(log, indent=1))
+    dsuf = "" if args.datasets == "iridia,ltafdb" else "_" + args.datasets.replace(",", "_")
+    (ROOT / f"hmm_transitions{tag}{msuf}{dsuf}.json").write_text(json.dumps(log, indent=1))
 
 
 if __name__ == "__main__":

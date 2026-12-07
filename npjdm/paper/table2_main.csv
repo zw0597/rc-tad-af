@@ -1,0 +1,41 @@
+cohort,classifier,rule,folds,miss,fa24,n_af
+IRIDIA-AF,ECGFounder,Transferred shape,5/5,0.074 (0.042–0.111),0.3 (0.1–0.6),152
+IRIDIA-AF,ECGFounder,Local shape,5/5,0.073 (0.041–0.111),0.3 (0.2–0.6),152
+IRIDIA-AF,ECGFounder,Threshold only (60 s),5/5,0.098 (0.058–0.146),0.7 (0.4–1.2),152
+IRIDIA-AF,ECGFounder,HMM-Viterbi (uncalibrated),5/5,0.052 (0.024–0.086),0.5 (0.2–0.8),152
+IRIDIA-AF,RR/HRV-HGB,Transferred shape,5/5,0.106 (0.063–0.151),3.2 (2.2–4.5),152
+IRIDIA-AF,RR/HRV-HGB,Local shape,5/5,0.085 (0.054–0.124),0.9 (0.6–1.2),152
+IRIDIA-AF,RR/HRV-HGB,Threshold only (60 s),5/5,0.098 (0.059–0.145),3.6 (2.4–5.2),152
+IRIDIA-AF,RR/HRV-HGB,HMM-Viterbi (uncalibrated),5/5,0.081 (0.048–0.123),0.8 (0.6–1.2),152
+LTAFDB,ECGFounder,Transferred shape,5/5,0.062 (0.031–0.098),1.4 (0.7–2.3),82
+LTAFDB,ECGFounder,Local shape,3/5,0.073 (0.030–0.130),1.2 (0.4–2.5),49
+LTAFDB,ECGFounder,Threshold only (60 s),5/5,0.089 (0.052–0.133),12.2 (6.6–19.4),82
+LTAFDB,ECGFounder,HMM-Viterbi (uncalibrated),5/5,0.085 (0.046–0.128),1.3 (0.6–2.0),82
+LTAFDB,RR/HRV-HGB,Transferred shape,5/5,0.071 (0.040–0.108),0.8 (0.3–1.4),82
+LTAFDB,RR/HRV-HGB,Local shape,5/5,0.065 (0.037–0.101),1.5 (0.4–2.9),82
+LTAFDB,RR/HRV-HGB,Threshold only (60 s),5/5,0.085 (0.053–0.119),2.0 (0.6–4.3),82
+LTAFDB,RR/HRV-HGB,HMM-Viterbi (uncalibrated),5/5,0.042 (0.018–0.073),1.1 (0.4–1.8),82
+SHDB-AF,ECGFounder,Transferred shape,0/5,abstained,--,0
+SHDB-AF,ECGFounder,Local shape,1/5,0.073 (0.000–0.197),9.6 (4.3–16.1),14
+SHDB-AF,ECGFounder,Threshold only (60 s),4/5,0.096 (0.046–0.157),44.1 (29.3–60.0),57
+SHDB-AF,ECGFounder,HMM-Viterbi (uncalibrated),5/5,0.164 (0.103–0.228),2.0 (0.8–3.7),71
+SHDB-AF,RR/HRV-HGB,Transferred shape,0/5,abstained,--,0
+SHDB-AF,RR/HRV-HGB,Local shape,4/5,0.037 (0.004–0.088),13.1 (10.3–16.4),57
+SHDB-AF,RR/HRV-HGB,Threshold only (60 s),5/5,0.073 (0.033–0.120),35.3 (25.2–47.6),71
+SHDB-AF,RR/HRV-HGB,HMM-Viterbi (uncalibrated),5/5,0.249 (0.174–0.332),1.0 (0.6–1.5),71
+CPSC-2021,ECGFounder,Transferred shape,0/5,abstained,--,0
+CPSC-2021,ECGFounder,Local shape,1/5,0.133 (0.000–0.267),25.0 (8.2–46.5),10
+CPSC-2021,ECGFounder,Threshold only (60 s),0/5,abstained,--,0
+CPSC-2021,ECGFounder,HMM-Viterbi (uncalibrated),5/5,0.145 (0.078–0.228),11.1 (6.7–16.1),53
+CPSC-2021,RR/HRV-HGB,Transferred shape,0/5,abstained,--,0
+CPSC-2021,RR/HRV-HGB,Local shape,2/5,0.001 (0.000–0.004),36.3 (19.9–57.3),22
+CPSC-2021,RR/HRV-HGB,Threshold only (60 s),0/5,abstained,--,0
+CPSC-2021,RR/HRV-HGB,HMM-Viterbi (uncalibrated),5/5,0.213 (0.126–0.316),5.7 (2.7–9.2),53
+AFDB,ECGFounder,Transferred shape,1/5,0.217 (0.000–0.600),9.4 (2.3–17.8),5
+AFDB,ECGFounder,Local shape,0/5,abstained,--,0
+AFDB,ECGFounder,Threshold only (60 s),0/5,abstained,--,0
+AFDB,ECGFounder,HMM-Viterbi (uncalibrated),5/5,0.094 (0.020–0.198),9.5 (5.4–13.9),23
+AFDB,RR/HRV-HGB,Transferred shape,0/5,abstained,--,0
+AFDB,RR/HRV-HGB,Local shape,2/5,0.000 (0.000–0.000),21.7 (5.3–44.0),8
+AFDB,RR/HRV-HGB,Threshold only (60 s),4/5,0.089 (0.021–0.179),41.8 (20.0–66.1),18
+AFDB,RR/HRV-HGB,HMM-Viterbi (uncalibrated),5/5,0.258 (0.140–0.381),3.6 (1.1–6.7),23

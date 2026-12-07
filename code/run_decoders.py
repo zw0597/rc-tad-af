@@ -20,14 +20,17 @@ from sklearn.metrics import average_precision_score, roc_auc_score
 
 import alertlib as al
 
-R = Path(os.environ.get("AF66_DATA_ROOT", "./data_root"))
-ROOT = Path(os.environ.get("AF66_WORK", ".")) / "runs"
+R = Path(os.environ.get("AF_DATA_ROOT", Path.home() / "af_data"))
+ROOT = Path.home() / "af66_work/runs"
 import os
 ALL_SHAPES = os.environ.get("AF66_ALL_SHAPES") == "1"
 if ALL_SHAPES:
     al.ACTIVE_RAW = list(range(len(al.SHAPES)))
     al.ACTIVE = al.ACTIVE_RAW + [al.NS + i for i in al.ACTIVE_RAW]
 OTHER = {"iridia": "ltafdb", "ltafdb": "iridia"}
+# extra cohorts (npj DM extension): AF66_DEV="shdb:iridia,cpsc:ltafdb" sets the development cohort per target
+for _kv in filter(None, os.environ.get("AF66_DEV", "").split(",")):
+    _t, _d = _kv.split(":"); OTHER[_t] = _d
 LAM_INDEX = {round(float(v), 4): i for i, v in enumerate(al.LAMBDAS)}
 TAG = f"_{os.environ['AF66_TAG']}" if os.environ.get("AF66_TAG") else ""          # alternative stream file
 HMM_MODE = f"_{os.environ['AF66_HMM_MODE']}" if os.environ.get("AF66_HMM_MODE") else ""  # causal smoother
@@ -111,6 +114,7 @@ def rule_specs(dev_shape: int, dev_shape_mean: int, dev_shape_raw: int | None = 
         "RC-TAD-HP": dict(rule="rc", tail_weight=0.5, shapes=[dev_shape]),
         "RC-TAD (split)": dict(rule="crc", tail_weight=0.5, shapes=[dev_shape]),
         "RC-TAD": dict(rule="crc", tail_weight=0.5, shapes=[dev_shape]),
+        "RC-TAD (local shape)": dict(local=True),
     }
 
 
@@ -173,6 +177,22 @@ def nested(counts, tl, frame, stream, specs, alpha, delta):
                 log.append({"stream": stream, "fold": int(k), "rule": rule, "shape": f"stay1={st1:.4f},stay0={st0:.4f}",
                             "lambda": float("nan"), "status": "tuned"})
                 continue
+            elif rule == "RC-TAD (local shape)":
+                # Shape selected on half of the tuning folds (CRC-feasible, lowest alert load), threshold calibrated
+                # by CRC on the other half; the shape never sees the calibration half, so Theorem 1 holds exactly.
+                tf = [f for f in sorted(np.unique(pat_fold)) if f != k]
+                half_a = np.flatnonzero(np.isin(pat_fold, tf[: len(tf) // 2]))
+                half_b = np.flatnonzero(np.isin(pat_fold, tf[len(tf) // 2:]))
+                s_loc, best = None, np.inf
+                for sg in al.ACTIVE:
+                    ia = al.select(counts[f"in{k}"], tl, half_a, rule="crc", alpha=alpha, tail_weight=0.5, shapes=[sg])
+                    if ia["status"] == "certified" and ia["tune_obj"] < best:
+                        s_loc, best = sg, ia["tune_obj"]
+                if s_loc is None:
+                    info = {"status": "abstain", "s": 0, "l": 0, "tune_risk": 0.0, "n_cal": len(half_b)}
+                else:
+                    info = al.select(counts[f"in{k}"], tl, half_b, rule="crc", alpha=alpha, tail_weight=0.5, shapes=[s_loc])
+                s, l = info["s"], info["l"]
             elif rule == "RC-TAD (split)":
                 folds = sorted(np.unique(pat_fold))
                 c = folds[(folds.index(k) + 1) % len(folds)]
@@ -283,7 +303,7 @@ def resample_study(counts_out, tl, specs, alpha, delta, reps, seed, sizes):
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--dataset", choices=["iridia", "ltafdb"], required=True)
+    ap.add_argument("--dataset", required=True)
     ap.add_argument("--alpha", type=float, default=0.10)
     ap.add_argument("--delta", type=float, default=0.10)
     ap.add_argument("--reps", type=int, default=2000)
@@ -291,7 +311,8 @@ def main() -> None:
     ap.add_argument("--streams", default="ecgfounder,rr_hgb")
     ap.add_argument("--quick", action="store_true", help="skip alpha sweep and resampling studies")
     args = ap.parse_args()
-    out = ROOT / (f"decoder_{args.dataset}{TAG}{HMM_MODE}" + ("_allshapes" if ALL_SHAPES else ""))
+    out = ROOT / (f"decoder_{args.dataset}{TAG}{HMM_MODE}" + ("_allshapes" if ALL_SHAPES else "")
+                  + (f"_dev{OTHER[args.dataset]}" if os.environ.get("AF66_DEV") else ""))
     out.mkdir(parents=True, exist_ok=True)
     frame, tl = load(args.dataset)
     dev_frame, dev_tl = load(OTHER[args.dataset])
