@@ -17,7 +17,7 @@ DOIS = {
  "ongly2024": "10.1038/s41746-024-01118-4", "ribeiro2020": "10.1038/s41467-020-15432-4", "lin2024": "10.1038/s41591-024-02961-4",
  "benmoshe2024": "10.1109/jbhi.2024.3404877", "saeb2017": "10.1093/gigascience/gix019", "kapoor2023": "10.1016/j.patter.2023.100804",
  "roberts2021": "10.1038/s42256-021-00307-0", "zech2018": "10.1371/journal.pmed.1002683", "wong2021": "10.1001/jamainternmed.2021.2626",
- "vancalster2019": "10.1186/s12916-019-1466-7", "vovk2005": "10.1007/b106715", "bates2021": "10.1145/3478535",
+ "vancalster2019": "10.1186/s12916-019-1466-7", "bates2021": "10.1145/3478535",
  "angelopoulos2025ltt": "10.1214/24-AOAS1998", "romano2020": "10.1162/99608f92.03f00592", "dunn2023": "10.1080/01621459.2022.2060112",
  "kladny2026": "10.1016/j.artmed.2026.103462", "abbasi2026": "10.1016/j.hrthm.2026.10.064", "rockafellar2000": "10.21314/JOR.2000.038",
  "gilon2023": "10.1038/s41597-023-02621-1", "iridiadata": "10.5281/zenodo.8405941", "petrutiu2007": "10.1093/europace/eum096",
@@ -27,11 +27,15 @@ DOIS = {
  "collins2024": "10.1136/bmj.q902",
  "hu2023": "10.3390/jpm13050820", "rahman2025": "10.1016/j.jelectrocard.2025.153876", "krasteva2025": "10.3390/diagnostics15070865",
  "wang2025afdetr": "10.3390/bioengineering12101104", "rahman2026": "10.1016/j.bspc.2025.109032", "karimizadeh2026": "10.1016/j.hroo.2026.02.025",
- "li2026": "10.1038/s41598-026-64715-1", "strodthoff2021": "10.1109/jbhi.2020.3022989",
+ "li2026": "10.1038/s41598-026-64715-1",
+ "wiens2019": "10.1038/s41591-019-0548-6", "finlayson2021": "10.1056/NEJMc2104626", "subbaswamy2020": "10.1093/biostatistics/kxz041",
+ "vasey2022": "10.1038/s41591-022-01772-9", "angelopoulos2023": "10.1561/2200000101", "kelly2019": "10.1186/s12916-019-1426-2", "strodthoff2021": "10.1109/jbhi.2020.3022989",
 }
 MANUAL = {
+ "vovk2005": "@book{vovk2005,\n author = {Vovk, Vladimir and Gammerman, Alexander and Shafer, Glenn},\n title = {Algorithmic Learning in a Random World},\n publisher = {Springer},\n address = {New York},\n year = {2005},\n doi = {10.1007/b106715}\n}",
  "angelopoulos2024crc": "@inproceedings{angelopoulos2024crc,\n author = {Angelopoulos, Anastasios N. and Bates, Stephen and Fisch, Adam and Lei, Lihua and Schuster, Tal},\n title = {Conformal risk control},\n booktitle = {Proceedings of the Twelfth International Conference on Learning Representations (ICLR)},\n year = {2024},\n url = {https://openreview.net/forum?id=33XGfHLtZg}\n}",
  "moody1983": "@inproceedings{moody1983,\n author = {Moody, George B. and Mark, Roger G.},\n title = {A new method for detecting atrial fibrillation using {R-R} intervals},\n booktitle = {Computers in Cardiology},\n volume = {10},\n pages = {227--230},\n year = {1983}\n}",
+ "fda2025pccp": "@misc{fda2025pccp,\n author = {{U.S. Food and Drug Administration}},\n title = {Marketing submission recommendations for a predetermined change control plan for artificial intelligence-enabled device software functions: guidance for industry and {Food and Drug Administration} staff},\n howpublished = {Final guidance, issued 4 December 2024, revised 18 August 2025},\n year = {2025},\n url = {https://www.fda.gov/media/166704/download}\n}",
  "apple2020": "@misc{apple2020,\n author = {{Apple Inc.}},\n title = {Using {Apple Watch} for arrhythmia detection},\n howpublished = {White paper},\n year = {2020},\n month = dec,\n url = {https://www.apple.com/healthcare/docs/site/Apple_Watch_Arrhythmia_Detection.pdf}\n}",
 }
 PROTECT = ["Holter", "Japanese", "China", "Chinese", "Apple", "Watch", "Fitbit", "PhysioNet", "PhysioBank", "PhysioToolkit", "ECG", "AF", "COVID-19",
@@ -91,6 +95,6 @@ if __name__ == "__main__":
     for k, d in DOIS.items():
         e, r = bib(k, d); entries.append(e); rep.append(r); time.sleep(0.15)
     entries += list(MANUAL.values()); rep += [f"| {k} | (no DOI; manual) | | | |" for k in MANUAL]
-    (D / "refs.bib").write_text("\n\n".join(entries) + "\n")
+    (D / "refs.bib").write_text(("\n\n".join(entries) + "\n").replace("®", ""))
     (D / "refs_report.md").write_text("\n".join(rep) + "\n")
     print(len(entries), "entries")

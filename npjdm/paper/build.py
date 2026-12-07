@@ -124,7 +124,7 @@ def table_prior():
     ]
     body = "\n".join(f"{a} & {b} & {c} & {d} & {e} \\\\" + ("\n\\midrule" if a.startswith("Li et") else "") for a, b, c, d, e in rows)
     return r"""\begin{table}[!t]
-\caption{\textbf{Recent AF detection studies evaluated on the cohorts used here.} Results are those reported by the original studies under their own protocols; they are not comparable with one another and are listed to show the evaluation unit and what is reported. None reported false alerts per unit time or a per-patient miss rate. Se, sensitivity; Sp, specificity; TPR/TNR, true positive/negative rate.}\label{tab6}
+\caption{\textbf{Recent AF detection studies evaluated on the cohorts used here.} Results are those reported by the original studies under their own protocols; they are not comparable with one another and are listed to show the evaluation unit and what is reported. None reported false alerts per unit time or a per-patient miss rate. Se, sensitivity; Sp, specificity; TPR/TNR, true positive/negative rate.}\label{tab7}
 \scriptsize
 \setlength{\tabcolsep}{3pt}
 \begin{tabular}{@{}p{1.8cm}p{2.4cm}p{2.4cm}p{1.9cm}p{2.6cm}@{}}
@@ -132,6 +132,32 @@ def table_prior():
 Study & Input; model & Data and split & Unit of evaluation & Reported result \\
 \midrule
 """ + body + r"""
+\botrule
+\end{tabular}
+\end{table}
+"""
+
+
+def table_service():
+    d = pd.read_csv(NP / "results/service_impact.csv")
+    lab = {"ESC 30 s (p>=0.5)": "ESC 30 s", "60-s convention (p>=0.5)": "60-s convention",
+           "ICM 2 min (p>=0.5)": "ICM 2 min", "Device 6 min (p>=0.5)": "Device 6 min",
+           "Threshold only, calibrated (60 s)": "Threshold only, calibrated", "Calibrated decoder": "Calibrated decoder"}
+    rows = []
+    for r in d.itertuples():
+        rows.append(f"{lab[r.rule]} & {r.any_missed_per_1000:.1f} ({r.any_missed_lo:.1f}--{r.any_missed_hi:.1f}) & "
+                    f"{r.undiagnosed_per_1000:.1f} ({r.undiagnosed_lo:.1f}--{r.undiagnosed_hi:.1f}) & "
+                    f"{r.false_alerts_per_1000_days:,.0f} ({r.fa_lo:,.0f}--{r.fa_hi:,.0f}) \\\\" + ("\n\\midrule" if r.rule.startswith("Device") else ""))
+    x = d.iloc[0]
+    return r"""\begin{table}[!t]
+\caption{\textbf{What a monitoring service receives per 1,000 monitored patients.} Icentia11k test fold (""" + f"{int(x.patients):,} patients, {int(x.af_patients)} with AF, {x.patient_days:,.0f} patient-days" + r"""), RR-interval classifier, out-of-fold probabilities. Upper block, published definitions applied as published (probability at least 0.5 for the stated duration); lower block, rules issued (threshold only: fixed 60-s minimum duration) by conformal risk control ($\alpha = 0.10$) on calibration folds 1--3 with the shape selected on fold 0 (Supplementary Table~5). Missed episode, patients with at least one reference AF episode that no alert covered; AF never alerted, patients with AF none of whose episodes was covered. Counts are scaled to 1,000 monitored patients of the service's own case mix; false alerts per 1,000 patient-days. 95\% patient-level bootstrap confidence intervals (1,000 resamples).}\label{tab5}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Rule & \makecell{Patients with a\\missed episode} & \makecell{Patients with AF\\never alerted} & \makecell{False alerts per\\1,000 patient-days} \\
+\midrule
+""" + "\n".join(rows) + r"""
 \botrule
 \end{tabular}
 \end{table}
@@ -156,7 +182,7 @@ def table_quasi():
         rows.append("\\midrule")
     rows = rows[:-1]
     return r"""\begin{table}[!t]
-\caption{\textbf{Quasi-prospective validation: calibration on earlier patients, deployment on later ones.} Target $\alpha = 0.10$. Patients were ordered in time (IRIDIA-AF recordings 2002--2018); cut, share of patients, earliest first, used for calibration; the rule issued on them was applied unchanged to the remaining later patients. The classifiers are fixed and cross-fitted, so only the calibration population moves in time. FM, foundation-model classifier; RR, RR-interval classifier; transferred, decoder shape transferred as in Table~2; threshold only, fixed 60-s minimum duration. Cal. AF, calibration patients with AF; later, test patients. Miss rate, mean per-patient share of missed episodes among later patients with AF; false alerts, mean per patient per 24 h; 95\% patient-level bootstrap confidence intervals (1,000 resamples).}\label{tab5}
+\caption{\textbf{Quasi-prospective validation: calibration on earlier patients, deployment on later ones.} Target $\alpha = 0.10$. Patients were ordered in time (IRIDIA-AF recordings 2002--2018); cut, share of patients, earliest first, used for calibration; the rule issued on them was applied unchanged to the remaining later patients. The classifiers are fixed and cross-fitted, so only the calibration population moves in time. FM, foundation-model classifier; RR, RR-interval classifier; transferred, decoder shape transferred as in Table~2; threshold only, fixed 60-s minimum duration. Cal. AF, calibration patients with AF; later, test patients. Miss rate, mean per-patient share of missed episodes among later patients with AF; false alerts, mean per patient per 24 h; 95\% patient-level bootstrap confidence intervals (1,000 resamples).}\label{tab6}
 \scriptsize
 \setlength{\tabcolsep}{2.5pt}
 \begin{tabular}{@{}lcrrcll@{}}
@@ -172,7 +198,7 @@ Rule & Cut & Cal. AF & Later & $\hat\lambda$ & Miss rate (CI) & False alerts/24 
 def main():
     pre = (L / "preamble.tex").read_text()
     body = (L / "body.tex").read_text().replace("@@ABSTRACT@@", ABSTRACT).replace("@@CODE@@", CODE)
-    body = body.replace("@@TABLES@@", "\\clearpage\\unsetvruler\n" + table1() + "\n\\clearpage\\unsetvruler\n" + table2() + "\n\\clearpage\\unsetvruler\n" + table_defs() + "\n" + table3() + "\n\\clearpage\\unsetvruler\n" + table_quasi() + "\n" + table_prior())
+    body = body.replace("@@TABLES@@", "\\clearpage\\unsetvruler\n" + table1() + "\n\\clearpage\\unsetvruler\n" + table2() + "\n\\clearpage\\unsetvruler\n" + table_defs() + "\n" + table3() + "\n\\clearpage\\unsetvruler\n" + table_service() + "\n" + table_quasi() + "\n" + table_prior())
     (L / "main.tex").write_text(pre + "\n" + body)
     out = L / "_build"; shutil.rmtree(out, ignore_errors=True); out.mkdir()
     for f in ["main.tex", "refs.bib", "sn-jnl.cls", "sn-nature.bst"]:
